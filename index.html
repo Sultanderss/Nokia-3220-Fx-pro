@@ -125,14 +125,40 @@
     </div>
   </div>
   <script>
-    // Safety timeout
+    // Global Error Handler for better debugging on mobile
+    window.onerror = function (msg, url, lineNo, columnNo, error) {
+      var errEl = document.getElementById('loading-error');
+      if (errEl) {
+        errEl.style.display = 'block';
+        errEl.innerHTML = '<div style="background:rgba(255,0,0,0.2); padding:10px; border-radius:8px; border:1px solid #ff5555; text-align:left; font-size:10px; overflow:auto; max-height:200px;">' +
+          '<strong>RUNTIME ERROR:</strong><br>' + msg +
+          '<br><br><small>Line: ' + lineNo + ' | Col: ' + columnNo + '</small></div>' +
+          '<br><button onclick="window.location.reload()" style="border: 1px solid white; background: transparent; color: white; padding: 8px 16px; cursor: pointer; border-radius: 4px; font-size:10px;">RELOAD</button>';
+      }
+      return false;
+    };
+
+    // Safety timeout to show error options if it takes too long
     setTimeout(function () {
       var el = document.getElementById('loading-error');
       var ls = document.getElementById('loading-screen');
-      if (el && ls && ls.offsetParent !== null) {
+      // If loading screen is still visible after 6 seconds
+      if (ls && ls.style.display !== 'none' && ls.offsetParent !== null) {
         el.style.display = 'block';
+        console.warn("Loading timeout reached...");
       }
-    }, 4000);
+    }, 6000);
+
+    // Observer to hide loading screen when React app mounts
+    const observer = new MutationObserver((mutations) => {
+      const root = document.getElementById('root');
+      // React 18+ usually clears the container or adds elements
+      if (root && root.children.length > 0 && !root.querySelector('.loading-screen')) {
+        // App likely mounted
+        console.log("App detected in root, cleaning up loader...");
+      }
+    });
+    observer.observe(document.getElementById('root'), { childList: true });
   </script>
   <script type="module" src="/src/main.jsx"></script>
 </body>
