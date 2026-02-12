@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+
+  <!-- Mobile Web App Meta Tags -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nokia FX" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="msapplication-TileColor" content="#0a0a0a" />
+  <meta name="msapplication-tap-highlight" content="no" />
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Nokia FX - Aplicación de efectos de luces con soporte MIDI, MP3 y tonos clásicos Nokia" />
+  <meta name="keywords" content="Nokia, FX, lights, MIDI, MP3, ringtones, visual effects" />
+  <meta name="author" content="Nokia FX" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" crossorigin="anonymous" />
+
+  <title>Nokia FX - Light Effects</title>
+
+  <style>
+    /* Critical CSS for fast load */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body,
+    #root {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0a0a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Prevent pull-to-refresh on mobile */
+    body {
+      overscroll-behavior-y: contain;
+      touch-action: manipulation;
+    }
+
+    /* iOS safe areas */
+    @supports (padding: env(safe-area-inset-top)) {
+      body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+    }
+
+    /* Loading screen */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      color: white;
+    }
+
+    .loading-logo {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: #00ffcc;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root">
+    <!-- Loading screen shown while JS loads -->
+    <div class="loading-screen" id="loading-screen">
+      <div class="loading-logo">NOKIA <span style="color: #00ffcc;">FX</span></div>
+      <div class="loading-spinner"></div>
+      <div id="loading-error"
+        style="display:none; color: #ff5555; margin-top: 20px; text-align: center; font-family: monospace; font-size: 12px; max-width: 80%;">
+        Taking too long?<br>App may have crashed.<br>Check console (F12) for errors.
+        <br><br>
+        <button onclick="document.getElementById('loading-screen').style.display='none'"
+          style="border: 1px solid white; background: transparent; color: white; padding: 8px 16px; cursor: pointer; border-radius: 4px;">
+          FORCE OPEN APP
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Safety timeout
+    setTimeout(function () {
+      var el = document.getElementById('loading-error');
+      var ls = document.getElementById('loading-screen');
+      if (el && ls && ls.offsetParent !== null) {
+        el.style.display = 'block';
+      }
+    }, 4000);
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

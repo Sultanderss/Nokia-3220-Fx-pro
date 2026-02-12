@@ -1,0 +1,10 @@
+ChorusProcessor
+DEFAULT_SYNTH_CONFIG
+MIDIDeviceHandler
+ReverbProcessor
+Sequencer
+WebMIDILinkHandler
+WorkerSynthesizer
+WorkerSynthesizerCore
+WorkletSynthesizer
+audioBufferToWav

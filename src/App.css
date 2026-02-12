@@ -1,0 +1,8 @@
+/* App.css - Minimal overrides (most styles are in index.css) */
+
+/* App-specific animations that override defaults */
+.spin {
+  animation: spin 3s linear infinite;
+}
+
+/* Additional component-specific styles if needed */
